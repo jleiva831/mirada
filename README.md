@@ -1,6 +1,6 @@
 # Mirada
 
-**Teleprompter para Linux.** Muestra tu guion en una franja pegada al borde superior de la pantalla, justo bajo la cámara, para que leas mientras mantienes contacto visual. El texto avanza mientras hablas y se detiene cuando haces una pausa.
+**Teleprompter para Linux** (y macOS, [experimental](#macos-experimental)). Muestra tu guion en una franja pegada al borde superior de la pantalla, justo bajo la cámara, para que leas mientras mantienes contacto visual. El texto avanza mientras hablas y se detiene cuando haces una pausa.
 
 [English](README.en.md) · Licencia [MIT](LICENSE)
 
@@ -73,6 +73,25 @@ bash uninstall.sh            # conserva tu configuración y guion
 bash uninstall.sh --purge    # borra también ~/.config/mirada
 ```
 
+### macOS (experimental)
+
+Mirada funciona en macOS desde el código fuente; todavía no hay una app `.app`. Para instalarlo:
+
+```bash
+brew install uv
+uv tool install git+https://github.com/jleiva831/mirada.git
+mirada
+```
+
+`pipx install git+https://github.com/jleiva831/mirada.git` también sirve. No hace falta instalar PortAudio: la versión de `sounddevice` para macOS ya lo incluye.
+
+- **Micrófono:** la primera vez, macOS pide permiso para usar el micrófono a la app desde la que abriste Mirada (Terminal, iTerm…). Si lo rechazaste, actívalo en *Ajustes del Sistema → Privacidad y seguridad → Micrófono*.
+- **Control remoto:** si el firewall de macOS está activo, al activar el control remoto aparece *¿Permitir que «Python» acepte conexiones entrantes?* Elige *Permitir*; si no, el teléfono no se puede conectar.
+- **Barra de menú:** con *Sobre el panel*, el notch queda encima de la barra de menú, lo más cerca posible de la cámara. Con *Bajo el panel* queda justo debajo.
+- En la barra de menú, la app aparece como «Python».
+
+Probado en un MacBook Air sin notch con macOS 26: prompter, voz con el micrófono integrado, ajustes, editor y control remoto desde el mismo Mac. Falta probarlo en un Mac con notch, con apps en pantalla completa y con el control remoto desde un teléfono. Si lo pruebas, cuéntanos en un issue cómo te fue.
+
 ## Uso
 
 1. Abre **Mirada** desde el menú o ejecuta `mirada` (`mirada --start` abre directo el prompter).
@@ -103,7 +122,7 @@ En **Ajustes** puedes elegir:
 
 - **Pantalla:** en qué monitor aparece el prompter (útil con un notebook y un monitor externo). Si desconectas ese monitor, Mirada vuelve a la pantalla principal.
 - **Posición de la cámara:** centro, izquierda, derecha o un porcentaje exacto, para webcams externas que no están al centro. También puedes ajustarla con ← / → mientras lees.
-- **Panel:** si tu escritorio tiene un panel arriba (KDE, GNOME, XFCE…), el notch se pone justo debajo para que no lo tape. Si tu panel se oculta solo, elige *Sobre el panel*.
+- **Panel:** si tu escritorio tiene un panel arriba (KDE, GNOME, XFCE…), el notch se pone justo debajo para que no lo tape. Si tu panel se oculta solo, elige *Sobre el panel*. En macOS, el panel es la barra de menú.
 - **Tamaño del notch:** el ancho es un porcentaje de la pantalla, así que se ve proporcionado en un notebook de 1366 px y en un monitor 4K.
 
 Mirada se reubica sola si cambias la resolución, mueves el panel o conectas otro monitor. Cuando está en pausa redibuja menos veces por segundo para gastar menos batería.
@@ -124,7 +143,7 @@ El tráfico va por HTTP sin cifrar: úsalo solo en redes de confianza.
 
 - **Wayland:** Mirada se ejecuta vía XWayland para poder fijarse arriba y quedar sobre otras ventanas. Funciona en GNOME y KDE. Para forzar Wayland nativo: `MIRADA_WAYLAND=1 mirada` (puede perder el «siempre encima»).
 - **Compartir pantalla:** Linux no tiene una forma estándar de ocultar una ventana en capturas. Comparte una ventana concreta, no la pantalla completa.
-- **Voz:** detecta si estás hablando por el volumen, no reconoce palabras. Si hay ruido (ventilador, teclado), usa **Ajustes → Calibrar con 3 s de silencio**, o audífonos con micrófono.
+- **Voz:** detecta si estás hablando por el volumen, no reconoce palabras. Si hay ruido (ventilador, teclado), usa **Ajustes → Calibrar con 3 s de silencio**, o audífonos con micrófono. Si a tu alrededor hay gente hablando (una cafetería, una oficina abierta), calibrar no alcanza: ese murmullo suena igual de fuerte que tu voz en el micrófono del notebook. Usa un micrófono cerca de la boca (audífonos con micrófono, headset o micrófono de solapa) y calibra con él.
 
 La configuración y el guion autoguardado están en `~/.config/mirada/`.
 
