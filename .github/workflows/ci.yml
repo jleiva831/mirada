@@ -34,6 +34,32 @@ jobs:
           pip install build
           python -m build
 
+  test-macos:
+    name: test (macOS, experimental)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # La rueda de sounddevice para macOS ya incluye PortAudio: no hay bibliotecas del sistema.
+      - name: Instalar
+        run: pip install -e '.[dev]'
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: pytest -v
+      - name: macos.py no se activa fuera de Cocoa
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python - <<'EOF'
+          from PySide6.QtWidgets import QApplication, QWidget
+          from mirada.macos import float_above_menu_bar
+          app = QApplication([])
+          assert float_above_menu_bar(QWidget()) is False
+          EOF
+
   packaging:
     name: Packaging (shellcheck + version check)
     runs-on: ubuntu-latest
