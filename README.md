@@ -123,7 +123,7 @@ El tráfico va por HTTP sin cifrar: úsalo solo en redes de confianza.
 
 - **Wayland:** Mirada se ejecuta vía XWayland para poder fijarse arriba y quedar sobre otras ventanas. Funciona en GNOME y KDE. Para forzar Wayland nativo: `MIRADA_WAYLAND=1 mirada` (puede perder el «siempre encima»).
 - **Compartir pantalla:** Linux no tiene una forma estándar de ocultar una ventana en capturas. Comparte una ventana concreta, no la pantalla completa.
-- **Voz:** detecta si estás hablando por el volumen, no reconoce palabras. Si hay ruido (ventilador, teclado), usa **Ajustes → Calibrar con 3 s de silencio**, o audífonos con micrófono.
+- **Voz:** detecta si estás hablando por el volumen, no reconoce palabras. Si hay ruido (ventilador, teclado), usa **Ajustes → Calibrar con 3 s de silencio**, o audífonos con micrófono. Si a tu alrededor hay gente hablando (una cafetería, una oficina abierta), calibrar no alcanza: ese murmullo suena igual de fuerte que tu voz en el micrófono del notebook. Usa un micrófono cerca de la boca (audífonos con micrófono, headset o micrófono de solapa) y calibra con él.
 
 La configuración y el guion autoguardado están en `~/.config/mirada/`.
 
