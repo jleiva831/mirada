@@ -31,6 +31,7 @@ Abre un *issue* con:
 | Archivo | Contenido |
 |---|---|
 | `src/mirada/config.py` | Configuración, validación y utilidades sin Qt |
+| `src/mirada/i18n.py` | Traducciones de la interfaz (español / inglés), sin Qt |
 | `src/mirada/audio.py` | Detección de voz por volumen |
 | `src/mirada/remote.py` | Servidor del control remoto |
 | `src/mirada/prompter.py` | Ventana del prompter |
