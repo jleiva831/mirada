@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+- **Emoji en color** en el prompter y en el editor, por ejemplo como recordatorios visuales (🙂 sonreír, ⏸️ pausa). En Fedora 43+ y otros sistemas con la fuente de emoji COLRv1 salían como espacios en blanco: el Qt incluido no sabe dibujar ese formato. Ahora Mirada lo detecta al arrancar y usa una copia incluida de Noto Color Emoji (OFL-1.1); donde los emoji del sistema ya funcionan no cambia nada.
+- **Registro de fallos**: si Mirada se cierra por un error interno, la traza queda en `~/.local/state/mirada/crash.log`, para poder adjuntarla en un *issue*.
+- Requiere PySide6 6.9 o superior (los instaladores ya lo traen).
 - **AppImage actualizable**: el AppImage trae información de actualización y cada versión publica su `.zsync`, así que se puede actualizar con [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) o Gear Lever descargando solo lo que cambió.
 - **Metadatos AppStream** (`io.github.jleiva831.mirada.metainfo.xml`) en el `.deb` y el AppImage: los centros de software y catálogos de AppImage muestran descripción, capturas y versiones.
 - El lanzador ya no declara dos categorías principales, que podían hacer aparecer Mirada dos veces en el menú.
