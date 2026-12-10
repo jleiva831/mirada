@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- **Interfaz bilingüe (español / inglés)**: selector de idioma en Ajustes que traduce editor, ajustes, prompter, ayuda y control remoto sin sobreescribir guiones editados.
 - **Emoji en color** en el prompter y en el editor, por ejemplo como recordatorios visuales (🙂 sonreír, ⏸️ pausa). En Fedora 43+ y otros sistemas con la fuente de emoji COLRv1 salían como espacios en blanco: el Qt incluido no sabe dibujar ese formato. Ahora Mirada lo detecta al arrancar y usa una copia incluida de Noto Color Emoji (OFL-1.1); donde los emoji del sistema ya funcionan no cambia nada.
 - **Registro de fallos**: si Mirada se cierra por un error interno, la traza queda en `~/.local/state/mirada/crash.log`, para poder adjuntarla en un *issue*.
 - Requiere PySide6 6.9 o superior (los instaladores ya lo traen).
