@@ -1,6 +1,7 @@
 """Ventana principal (editor de guion) y punto de entrada."""
 from __future__ import annotations
 
+import faulthandler
 import os
 import sys
 from pathlib import Path
@@ -12,6 +13,7 @@ from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow, QMessageBo
 from . import __version__
 from .audio import AUDIO_OK, VoiceMeter
 from .config import APP, load_conf, parse_sections, reading_minutes, save_conf, script_file
+from .emoji import ensure_emoji_font
 from .i18n import tr
 from .prompter import Prompter
 from .remote import RemoteBridge
@@ -240,6 +242,23 @@ def setup_platform() -> None:
         os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 
+_crash_log = None
+
+
+def enable_crash_log() -> None:
+    """Si Qt se cae con un error nativo, el escritorio solo dice «se cerró inesperadamente».
+    Así al menos queda la traza de Python en ~/.local/state/mirada/crash.log."""
+    global _crash_log
+    base = os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local" / "state")
+    try:
+        d = Path(base) / "mirada"
+        d.mkdir(parents=True, exist_ok=True)
+        _crash_log = open(d / "crash.log", "a", encoding="utf-8")  # queda abierto toda la sesión
+        faulthandler.enable(_crash_log)
+    except OSError:
+        pass
+
+
 def main():
     if "--version" in sys.argv:
         print(f"mirada {__version__}")
@@ -248,7 +267,10 @@ def main():
         print(tr(load_conf()["language"], "cli.usage"))
         return
     setup_platform()
+    enable_crash_log()
     app = QApplication(sys.argv)
+    if ensure_emoji_font() == "none":
+        print(f"mirada: {tr(load_conf()['language'], 'emoji.unavailable')}", file=sys.stderr)
     app.setApplicationName(APP)
     app.setDesktopFileName("mirada")
     app.setApplicationVersion(__version__)

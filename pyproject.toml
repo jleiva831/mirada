@@ -24,7 +24,7 @@ classifiers = [
   "Topic :: Multimedia :: Video",
 ]
 dependencies = [
-  "PySide6-Essentials>=6.6",
+  "PySide6-Essentials>=6.9",  # 6.9: emoji en color (QFontDatabase emoji API)
   "numpy>=1.24",
   "sounddevice>=0.4.6",
 ]
