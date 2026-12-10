@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import math
+import sys
 import time
 
 from PySide6.QtCore import QPoint, QRectF, Qt, QTimer, Signal
@@ -12,6 +13,7 @@ from PySide6.QtWidgets import QMenu, QSizeGrip, QWidget
 from .audio import VoiceMeter
 from .config import APP, parse_sections
 from .geometry import fit_floating, notch_rect
+from .macos import float_above_menu_bar
 
 # Intervalos del temporizador (ms): fluido al avanzar, más lento en reposo para
 # ahorrar batería.
@@ -170,6 +172,7 @@ class Prompter(QWidget):
             x, y, w, h = fit_floating(tuple(int(v) for v in c["float_geometry"]), avails,
                                       rect_tuple(scr.availableGeometry()))
             self.grip.show()
+        float_above_menu_bar(self)   # macOS: antes de setGeometry, o no deja y=0
         self.setGeometry(x, y, w, h)
         self.relayout()
 
@@ -184,6 +187,12 @@ class Prompter(QWidget):
         self.grip.move(self.width() - self.grip.width() - 4, self.height() - self.grip.height() - 4)
         self.relayout()
         super().resizeEvent(e)
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if sys.platform == "darwin":
+            # Qt recalcula el nivel de la ventana al mostrarla: volver a subirla.
+            self.apply_mode()
 
     def moveEvent(self, e):
         super().moveEvent(e)
